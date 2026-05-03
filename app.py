@@ -299,8 +299,8 @@ div[data-testid="stForm"] {
 """, unsafe_allow_html=True)
 
 # ─── Session State ──────────────────────────────────────────────────────────────
-if "items" not in st.session_state:
-    st.session_state.items = [
+if "line_items" not in st.session_state:
+    st.session_state.line_items = [
         {"description": "Modul Transisi Bahasa Arab Tahun 1", "price": 20.00, "qty": 1}
     ]
 
@@ -320,7 +320,7 @@ with left:
 
     # Doc type
     st.markdown('<div class="section-header">Jenis Dokumen</div>', unsafe_allow_html=True)
-    doc_type = st.radio("", ["Invois", "Resit"], horizontal=True, label_visibility="collapsed")
+    doc_type = st.radio("Jenis", ["Invois", "Resit"], horizontal=True, label_visibility="collapsed")
 
     st.markdown("<br>", unsafe_allow_html=True)
 
@@ -356,21 +356,21 @@ with left:
     # Items
     st.markdown('<div class="section-header">Butiran Produk / Perkhidmatan</div>', unsafe_allow_html=True)
 
-    for i, item in enumerate(st.session_state.items):
+    for i, item in enumerate(st.session_state.line_items):
         with st.container():
             st.markdown(f'<div class="item-row-container">', unsafe_allow_html=True)
             ca, cb, cc, cd = st.columns([4, 1.5, 1, 0.5])
             desc  = ca.text_input("Penerangan", value=item["description"], key=f"desc_{i}", label_visibility="visible")
             price = cb.number_input("Harga (RM)", value=float(item["price"]), min_value=0.0, step=0.50, key=f"price_{i}")
             qty   = cc.number_input("Kuantiti", value=int(item["qty"]), min_value=1, step=1, key=f"qty_{i}")
-            if cd.button("✕", key=f"del_{i}", help="Padam baris ini") and len(st.session_state.items) > 1:
-                st.session_state.items.pop(i)
+            if cd.button("✕", key=f"del_{i}", help="Padam baris ini") and len(st.session_state.line_items) > 1:
+                st.session_state.line_items.pop(i)
                 st.rerun()
-            st.session_state.items[i] = {"description": desc, "price": price, "qty": qty}
+            st.session_state.line_items[i] = {"description": desc, "price": price, "qty": qty}
             st.markdown('</div>', unsafe_allow_html=True)
 
     if st.button("＋  Tambah Item", use_container_width=True):
-        st.session_state.items.append({"description": "", "price": 0.0, "qty": 1})
+        st.session_state.line_items.append({"description": "", "price": 0.0, "qty": 1})
         st.rerun()
 
     st.markdown("<br>", unsafe_allow_html=True)
@@ -389,8 +389,8 @@ with left:
 # ══════════════════════════════════════════════════════════════════════════════
 
 # Compute totals
-total_qty   = sum(it["qty"] for it in st.session_state.items)
-subtotal    = sum(it["price"] * it["qty"] for it in st.session_state.items)
+total_qty   = sum(it["qty"] for it in st.session_state.line_items)
+subtotal    = sum(it["price"] * it["qty"] for it in st.session_state.line_items)
 grand_total = subtotal
 
 status_html = (
@@ -400,7 +400,7 @@ status_html = (
 )
 
 items_rows_html = ""
-for it in st.session_state.items:
+for it in st.session_state.line_items:
     sub = it["price"] * it["qty"]
     items_rows_html += f"""
     <tr>
@@ -601,7 +601,7 @@ with right:
             Paragraph("SUB JUMLAH (RM)", ParagraphStyle("thr", fontSize=7.5, textColor=gray, fontName="Helvetica-Bold", alignment=TA_RIGHT)),
         ]]
 
-        for it in st.session_state.items:
+        for it in st.session_state.line_items:
             sub = it["price"] * it["qty"]
             table_data.append([
                 Paragraph(it["description"], td_bold),
