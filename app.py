@@ -565,7 +565,6 @@ with right:
         badge_table = Table(badge_data, colWidths=[100*mm, 72*mm])
         badge_table.setStyle(TableStyle([
             ("BACKGROUND",    (1,0),(1,0), status_bg),
-            ("ROUNDEDCORNERS",(1,0),(1,0), [4,4,4,4]),
             ("TOPPADDING",    (1,0),(1,0), 5),
             ("BOTTOMPADDING", (1,0),(1,0), 5),
             ("LEFTPADDING",   (1,0),(1,0), 10),
@@ -661,12 +660,11 @@ with right:
         )]], colWidths=[172*mm])
         footer_table.setStyle(TableStyle([
             ("BACKGROUND",   (0,0),(-1,-1), light),
-            ("ROUNDEDCORNERS",(0,0),(-1,-1),[6,6,6,6]),
             ("TOPPADDING",   (0,0),(-1,-1), 10),
             ("BOTTOMPADDING",(0,0),(-1,-1), 10),
             ("LEFTPADDING",  (0,0),(-1,-1), 12),
             ("RIGHTPADDING", (0,0),(-1,-1), 12),
-            ("BOX",          (0,0),(-1,-1), 0.5, colors.HexColor("#d4cfc5"), 1, None, (3,3)),
+            ("BOX",          (0,0),(-1,-1), 0.5, colors.HexColor("#d4cfc5")),
         ]))
         story.append(footer_table)
 
